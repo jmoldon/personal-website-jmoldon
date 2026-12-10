@@ -1,0 +1,40 @@
+name: Update SciX/ADS Publication Metrics
+
+on:
+  schedule:
+    # Run once a month on the 1st at 06:00 UTC
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest metrics from SciX/ADS library and rebuild index.html
+        env:
+          ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
+        run: |
+          python3 scripts/update_metrics.py --rebuild
+
+      - name: Commit updated metrics if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/metrics.json index.html; then
+            echo "No metric changes to commit."
+            exit 0
+          fi
+          git add data/metrics.json index.html
+          git commit -m "Update SciX/ADS publication metrics"
+          git push

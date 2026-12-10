@@ -20,6 +20,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import ssl
 import sys
 import urllib.error
 import urllib.parse
@@ -28,7 +29,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 METRICS_PATH = ROOT / "data" / "metrics.json"
-API_BASE = "https://api.adsabs.harvard.edu/v1"
+API_BASE = os.environ.get("ADS_API_BASE", "https://api.scixplorer.org/v1").rstrip("/")
+
+
+def build_ssl_context() -> ssl.SSLContext:
+    try:
+        import certifi  # type: ignore[import-not-found]
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        pass
+    for ca_bundle in ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt"):
+        if Path(ca_bundle).is_file():
+            return ssl.create_default_context(cafile=ca_bundle)
+    return ssl.create_default_context()
+
+
+SSL_CONTEXT = build_ssl_context()
 
 
 def get_token() -> str:
@@ -59,7 +76,7 @@ def api_request(url: str, token: str, payload: dict | None = None) -> dict:
 
     req = urllib.request.Request(url, data=data, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=30, context=SSL_CONTEXT) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")

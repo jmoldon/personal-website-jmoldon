@@ -338,18 +338,42 @@ def render_page(content: dict, metrics: dict) -> str:
 
     canonical_url = site.get("canonical_url", "")
     og_image = site.get("og_image", "")
+    portrait_url = (
+        canonical_url.rstrip("/") + "/" + profile["portrait"].lstrip("/")
+        if canonical_url
+        else profile["portrait"]
+    )
     same_as = [l["url"] for l in profile["links"] if "orcid.org" in l["url"] or "github.com" in l["url"]]
     json_ld = json.dumps(
         {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": profile["name"],
+            "alternateName": [
+                "Francisco Javier Moldón",
+                "F. Javier Moldón",
+                "Francisco Javier Moldón Vara",
+                "Javier Moldon",
+            ],
             "jobTitle": "Research Scientist (Investigador Científico)",
             "affiliation": {
                 "@type": "Organization",
                 "name": "Instituto de Astrofísica de Andalucía (IAA-CSIC)",
                 "url": "https://www.iaa.csic.es/",
             },
+            "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "Universitat de Barcelona",
+            },
+            "knowsAbout": [
+                "Radio astronomy",
+                "Radio interferometry",
+                "Star-forming galaxies",
+                "Square Kilometre Array",
+                "Radio transients",
+                "Open Science",
+            ],
+            "image": portrait_url,
             "url": canonical_url,
             "sameAs": same_as,
         },

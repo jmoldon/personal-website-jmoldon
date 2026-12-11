@@ -193,6 +193,16 @@ def render_page(content: dict, metrics: dict) -> str:
         for ev in training["events"]
     )
 
+    training_other_html = "\n        ".join(
+        f"""<div>
+          <h3>{item["title"]}</h3>
+          <p>{item["description"]}</p>
+          <div class="inline-links">
+            {" ".join(f'<a href="{html.escape(l["url"])}" target="_blank" rel="noopener">{html.escape(l["label"])} &#8599;</a>' for l in item["links"])}
+          </div>
+        </div>"""
+        for item in training.get("other_initiatives", [])
+    )
     ga_block = ""
     if site.get("ga_id"):
         ga_id = html.escape(site["ga_id"])
@@ -402,7 +412,9 @@ def render_page(content: dict, metrics: dict) -> str:
           {training_cards_html}
         </div>
 
-        <p class="training-also">{training["also_note"]}</p>
+        <div class="training-other">
+          {training_other_html}
+        </div>
 
         <div class="students-box">
           <strong>Students &amp; collaborations:</strong> {contact["students_note"]}

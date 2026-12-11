@@ -53,13 +53,13 @@
       "image": "images/arp299.jpg",
       "image_alt": "Multi-frequency radio and infrared composite of the merging starburst galaxy Arp 299",
       "caption": "Arp 299: synchrotron, free-free, and Paβ emission",
-      "text": "I use sub-arcsecond, multi-frequency radio imaging to separate compact cores, nuclear starbursts, and diffuse discs in Luminous Infrared Galaxies (leading project PARADIGM within the e-MERLIN legacy survey LIRGI), and investigate how radio continuum emission traces star formation and cosmic-ray physics in low-mass, bursty galaxies."
+      "text": "Using sub-arcsecond, multi-frequency radio imaging and multi-scale morphological and spectral decomposition techniques, I separate compact cores, nuclear starbursts, and diffuse discs in Luminous Infrared Galaxies. Within the e-MERLIN legacy survey LIRGI, I initiated and lead project PARADIGM, with multi-scale methods and analysis developed with <a href=\"https://github.com/lucatelli\" target=\"_blank\" rel=\"noopener\">Geferson Lucatelli</a> (<a href=\"https://doi.org/10.1093/mnras/stag929\" target=\"_blank\" rel=\"noopener\">Lucatelli et al. 2024, 2026</a>). I also investigate how radio continuum emission traces star formation and cosmic-ray physics in low-mass, bursty galaxies."
     },
     "lines": [
       {
         "title": "Supernovae & Transients",
-        "image": "images/tde.jpg",
-        "image_alt": "Supernovae, tidal disruption events, and radio transients",
+        "image": "images/sn-ia.jpg",
+        "image_alt": "Type Ia supernova ejecta interacting with circumstellar gas to produce radio synchrotron shock fronts",
         "text": "I design and coordinate rapid-response, multi-epoch radio campaigns on explosive transients to probe their circumstellar environments and outflows. This includes the campaign that achieved the first radio detection of a Type Ia supernova (<em>Nature</em> 2023), as well as core-collapse supernovae and tidal disruption events."
       },
       {
@@ -202,7 +202,25 @@
         "description": "Chair of the Scientific Organising Committee in Granada, bringing together lectures and hands-on tutorials across LOFAR, e-MERLIN, VLA, ALMA, and VLBI."
       }
     ],
-    "also_note": "Also: coordinator of the CSIC course on reproducible scientific analysis, Open Science Droplets, pySnacks, and invited AI lectures (<em>AI in Sciences</em> 2024, SOMACHINE 2020–2021, and <a href=\"https://www.ideal.es/tatgranada/poder-absorber-datos-20221020143548-nt.html\" target=\"_blank\" rel=\"noopener\">#TAI Granada</a>)."
+    "other_initiatives": [
+      {
+        "title": "Open Training Materials &amp; Repositories",
+        "description": "Self-paced tutorials, reproducible workflows, and hands-on Python notebooks developed and published openly for the community.",
+        "links": [
+          { "label": "CSIC Reproducibility Course", "url": "https://github.com/espsrc/reproducibility-course" },
+          { "label": "Open Science Droplets", "url": "https://droplets-spsrc.readthedocs.io/" },
+          { "label": "pySnacks", "url": "https://github.com/espsrc/pysnacks_1" },
+          { "label": "IAA-SO Training Org", "url": "https://github.com/orgs/iaa-so-training/repositories" }
+        ]
+      },
+      {
+        "title": "Invited AI &amp; Big Data Lectures",
+        "description": "Invited lectures and public talks on machine learning, deep learning, and the SKA data challenge, including <em>AI in Sciences</em> (Cyprus, 2024), SOMACHINE (2020, 2021), and #TAI Granada.",
+        "links": [
+          { "label": "#TAI Granada Talk", "url": "https://www.ideal.es/tatgranada/poder-absorber-datos-20221020143548-nt.html" }
+        ]
+      }
+    ]
   },
   "contact": {
     "students_note": "I supervise Master's and PhD theses in high-resolution radio astronomy, star-forming galaxies, and SKA simulation/data workflows. Feel free to <span class=\"js-email-link\">get in touch</span>.",

@@ -16,7 +16,7 @@ rsync -avP \
   data/metrics.json \
   images/jmoldon.jpg \
   images/arp299.jpg \
-  images/tde.jpg \
+  images/sn-ia.jpg \
   images/agn-outflow.jpg \
   images/sparks.jpg \
   images/exoplanet.jpg \

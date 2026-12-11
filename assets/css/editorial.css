@@ -647,7 +647,7 @@ code {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.85rem;
 }
 
 .training-card {
@@ -695,10 +695,25 @@ code {
   color: var(--ink-muted);
 }
 
-.training-also {
-  font-size: 0.87rem;
+.training-other {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 1.85rem;
+}
+
+.training-other h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.14rem;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+}
+
+.training-other p {
+  margin: 0 0 0.6rem;
+  font-size: 0.91rem;
   color: var(--ink-muted);
-  margin: 0 0 1.75rem;
 }
 
 .students-box {
@@ -832,7 +847,8 @@ code {
   .research-grid,
   .skasim-cards,
   .software-other,
-  .training-grid {
+  .training-grid,
+  .training-other {
     grid-template-columns: 1fr;
   }
 

@@ -28,35 +28,43 @@ def render_inline_script(content: dict) -> str:
     contact = content["contact"]
     return f"""  <script>
     (function () {{
-      // 1. Live publication metrics from GitHub-hosted metrics.json (falls back to baked-in counts)
+      // 1. Live publication metrics from GitHub-hosted metrics.json (falls back to local data/metrics.json, then baked-in counts)
+      function applyMetrics(data) {{
+        if (!data) return;
+        var refEl = document.getElementById("metric-refereed");
+        var citEl = document.getElementById("metric-citations");
+        if (refEl && typeof data.refereed_count === "number") {{
+          refEl.textContent = data.refereed_count.toLocaleString("en-US");
+        }}
+        if (citEl) {{
+          if (data.citations_display) {{
+            citEl.textContent = data.citations_display;
+          }} else if (typeof data.citations === "number") {{
+            citEl.textContent = data.citations.toLocaleString("en-US");
+          }}
+        }}
+      }}
+
       var metricsUrl = "{html.escape(remote_metrics_url)}";
-      if (metricsUrl && window.fetch) {{
-        fetch(metricsUrl, {{ cache: "no-cache" }})
-          .then(function (r) {{ return r.ok ? r.json() : null; }})
-          .then(function (data) {{
-            if (!data) return;
-            var refEl = document.getElementById("metric-refereed");
-            var citEl = document.getElementById("metric-citations");
-            if (refEl && typeof data.refereed_count === "number") {{
-              refEl.textContent = data.refereed_count.toLocaleString("en-US");
-            }}
-            if (citEl) {{
-              if (data.citations_display) {{
-                citEl.textContent = data.citations_display;
-              }} else if (typeof data.citations === "number") {{
-                citEl.textContent = data.citations.toLocaleString("en-US");
-              }}
-            }}
+      if (window.fetch) {{
+        fetch(metricsUrl || "data/metrics.json", {{ cache: "no-cache" }})
+          .then(function (r) {{
+            if (r.ok) return r.json();
+            return metricsUrl ? fetch("data/metrics.json", {{ cache: "no-cache" }}).then(function (r2) {{ return r2.ok ? r2.json() : null; }}) : null;
           }})
+          .then(applyMetrics)
           .catch(function () {{ /* keep baked-in fallback counts silently */ }});
       }}
 
       // 2. Clickable email assembled client-side to reduce scraper harvesting
+      var addr = "{html.escape(contact["email_user"])}" + "@" + "{html.escape(contact["email_domain"])}";
       var emailEl = document.getElementById("contact-email");
       if (emailEl) {{
-        var addr = "{html.escape(contact["email_user"])}" + "@" + "{html.escape(contact["email_domain"])}";
         emailEl.innerHTML = '<a href="mailto:' + addr + '">' + addr + "</a>";
       }}
+      Array.prototype.forEach.call(document.querySelectorAll(".js-email-link"), function (el) {{
+        el.innerHTML = '<a href="mailto:' + addr + '">' + el.textContent + "</a>";
+      }});
 
       // 3. Highlight active section in sidebar navigation
       var navLinks = Array.prototype.slice.call(document.querySelectorAll(".sidebar-nav a"));
@@ -64,18 +72,33 @@ def render_inline_script(content: dict) -> str:
         .map(function (a) {{ return document.querySelector(a.getAttribute("href")); }})
         .filter(Boolean);
 
+      function setActive(id) {{
+        navLinks.forEach(function (a) {{
+          a.classList.toggle("active", a.getAttribute("href") === id);
+        }});
+      }}
+
+      navLinks.forEach(function (a) {{
+        a.addEventListener("click", function () {{
+          setActive(a.getAttribute("href"));
+        }});
+      }});
+
       if ("IntersectionObserver" in window && sections.length) {{
         var observer = new IntersectionObserver(function (entries) {{
           entries.forEach(function (entry) {{
             if (entry.isIntersecting) {{
-              var id = "#" + entry.target.id;
-              navLinks.forEach(function (a) {{
-                a.classList.toggle("active", a.getAttribute("href") === id);
-              }});
+              setActive("#" + entry.target.id);
             }}
           }});
-        }}, {{ rootMargin: "-25% 0px -60% 0px" }});
+        }}, {{ rootMargin: "-20% 0px -65% 0px" }});
         sections.forEach(function (sec) {{ observer.observe(sec); }});
+
+        window.addEventListener("scroll", function () {{
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {{
+            setActive("#" + sections[sections.length - 1].id);
+          }}
+        }}, {{ passive: true }});
       }}
     }})();
   </script>"""
@@ -109,7 +132,9 @@ def render_page(content: dict, metrics: dict) -> str:
 
     research_items_html = "\n        ".join(
         f"""<article class="research-item">
-          <img src="{html.escape(item["image"])}" alt="{html.escape(item["image_alt"])}" class="research-circle" loading="lazy" />
+          <div class="research-circle-frame">
+            <img src="{html.escape(item["image"])}" alt="{html.escape(item["image_alt"])}" class="research-circle" loading="lazy" />
+          </div>
           <h3>{html.escape(item["title"])}</h3>
           <p>{item["text"]}</p>
         </article>"""
@@ -148,9 +173,9 @@ def render_page(content: dict, metrics: dict) -> str:
         sub = f" {pub['subtitle']}" if pub.get("subtitle") else ""
         pubs_html.append(
             f"""<li>
-            <div>
-              <span class="pub-title">{html.escape(pub["title"])}</span>{sub} &mdash;
-              <span>{pub["citation"]}</span>
+            <div class="pub-meta">
+              <div class="pub-heading"><span class="pub-title">{html.escape(pub["title"])}</span>{sub}</div>
+              <div class="pub-citation">{pub["citation"]}</div>
             </div>
             <a href="{html.escape(pub["url"])}" target="_blank" rel="noopener" class="pub-link">{html.escape(pub["link_label"])} &#8599;</a>
           </li>"""
@@ -185,6 +210,37 @@ def render_page(content: dict, metrics: dict) -> str:
     library_url = metrics.get("library_url", "")
     script = render_inline_script(content)
 
+    canonical_url = site.get("canonical_url", "")
+    og_image = site.get("og_image", "")
+    same_as = [l["url"] for l in profile["links"] if "orcid.org" in l["url"] or "github.com" in l["url"]]
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": profile["name"],
+            "jobTitle": "Research Scientist (Investigador Científico)",
+            "affiliation": {
+                "@type": "Organization",
+                "name": "Instituto de Astrofísica de Andalucía (IAA-CSIC)",
+                "url": "https://www.iaa.csic.es/",
+            },
+            "url": canonical_url,
+            "sameAs": same_as,
+        },
+        ensure_ascii=False,
+    )
+
+    meta_social = ""
+    if canonical_url:
+        meta_social += f'  <link rel="canonical" href="{html.escape(canonical_url)}" />\n'
+        meta_social += f'  <meta property="og:type" content="profile" />\n'
+        meta_social += f'  <meta property="og:title" content="{html.escape(site["title"])}" />\n'
+        meta_social += f'  <meta property="og:description" content="{html.escape(site["description"])}" />\n'
+        meta_social += f'  <meta property="og:url" content="{html.escape(canonical_url)}" />\n'
+    if og_image:
+        meta_social += f'  <meta property="og:image" content="{html.escape(og_image)}" />\n'
+        meta_social += '  <meta name="twitter:card" content="summary_large_image" />\n'
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,8 +248,9 @@ def render_page(content: dict, metrics: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(site["title"])}</title>
   <meta name="description" content="{html.escape(site["description"])}" />
-  <link rel="icon" type="image/x-icon" href="{html.escape(site["favicon"])}" />
+{meta_social}  <link rel="icon" type="image/x-icon" href="{html.escape(site["favicon"])}" />
   <link rel="stylesheet" href="assets/css/editorial.css" />
+  <script type="application/ld+json">{json_ld}</script>
 {ga_block}
 </head>
 <body>
@@ -209,7 +266,7 @@ def render_page(content: dict, metrics: dict) -> str:
             <p class="sidebar-role">
               Investigador Científico (CSIC)<br />
               Scientific Coordinator, espSRC<br />
-              IAA-CSIC · Granada, Spain
+              IAA-CSIC, Granada, Spain
             </p>
           </div>
         </div>
@@ -282,7 +339,7 @@ def render_page(content: dict, metrics: dict) -> str:
 
         <div class="skasim-panel">
           <h3 class="skasim-heading">
-            <span class="skasim-name">{html.escape(skasim["name"])}</span> &mdash; {html.escape(skasim["subtitle"])}
+            <span class="skasim-name">{html.escape(skasim["name"])}</span>: {html.escape(skasim["subtitle"])}
           </h3>
           <p class="skasim-desc">{skasim["description"]}</p>
           <div class="skasim-cards">
@@ -314,8 +371,10 @@ def render_page(content: dict, metrics: dict) -> str:
 
       <!-- Publications -->
       <section id="publications" class="ed-section">
-        <div class="pubs-top">
+        <div class="ed-header">
           <h2 class="ed-title">Publications</h2>
+        </div>
+        <div class="pubs-top">
           <div class="metrics-bar" aria-label="Refereed publication metrics from SciX/ADS library">
             <span><strong id="metric-refereed" class="metrics-num metrics-num-accent">{refereed_count}</strong> refereed articles</span>
             <span class="metrics-sep" aria-hidden="true">|</span>
@@ -336,8 +395,8 @@ def render_page(content: dict, metrics: dict) -> str:
       <section id="training" class="ed-section">
         <div class="ed-header">
           <h2 class="ed-title">Training, AI/ML &amp; Open Science</h2>
-          <p class="training-intro">{training["intro"]}</p>
         </div>
+        <p class="training-intro">{training["intro"]}</p>
 
         <div class="training-grid">
           {training_cards_html}

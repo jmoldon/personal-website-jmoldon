@@ -1,7 +1,9 @@
 {
   "site": {
-    "title": "Javier Moldón — Radio Astronomer | IAA-CSIC",
+    "title": "Javier Moldón | Radio Astronomer, IAA-CSIC",
     "description": "Javier Moldón: Research Scientist (Investigador Científico) at IAA-CSIC, Granada. Scientific Coordinator of the Spanish SKA Regional Centre (espSRC). High-resolution radio astronomy, skasim, SKA, and Open Science.",
+    "canonical_url": "https://home.iaa.csic.es/~jmoldon/",
+    "og_image": "https://home.iaa.csic.es/~jmoldon/images/arp299.jpg",
     "favicon": "images/icons/radiotelescope_icon.ico",
     "ga_id": "G-DDMVD659Y1",
     "metrics_remote_url": "https://raw.githubusercontent.com/jmoldon/personal-website-jmoldon/main/data/metrics.json",
@@ -9,8 +11,8 @@
   },
   "profile": {
     "name": "Javier Moldón",
-    "role_line_1": "Research Scientist (<em>Investigador Científico</em>) at CSIC · Scientific Coordinator of the Spanish SKA Regional Centre (espSRC)",
-    "role_line_2": "Instituto de Astrofísica de Andalucía (IAA-CSIC) — Severo Ochoa Centre",
+    "role_line_1": "Research Scientist (<em>Investigador Científico</em>) at CSIC, Scientific Coordinator of the Spanish SKA Regional Centre (espSRC)",
+    "role_line_2": "Instituto de Astrofísica de Andalucía (IAA-CSIC), Severo Ochoa Centre",
     "portrait": "images/jmoldon.jpg",
     "portrait_alt": "Javier Moldón",
     "bio_paragraphs": [
@@ -50,7 +52,7 @@
       "title": "Star Formation in Extreme Galaxies",
       "image": "images/arp299.jpg",
       "image_alt": "Multi-frequency radio and infrared composite of the merging starburst galaxy Arp 299",
-      "caption": "Arp 299 — synchrotron, free-free, and Paβ emission",
+      "caption": "Arp 299: synchrotron, free-free, and Paβ emission",
       "text": "I use sub-arcsecond, multi-frequency radio imaging to separate compact cores, nuclear starbursts, and diffuse discs in Luminous Infrared Galaxies (leading project PARADIGM within the e-MERLIN legacy survey LIRGI), and investigate how radio continuum emission traces star formation and cosmic-ray physics in low-mass, bursty galaxies."
     },
     "lines": [
@@ -58,13 +60,13 @@
         "title": "Supernovae & Transients",
         "image": "images/tde.jpg",
         "image_alt": "Supernovae, tidal disruption events, and radio transients",
-        "text": "I design and coordinate rapid-response, multi-epoch radio campaigns on explosive transients—including the campaign that achieved the first radio detection of a Type Ia supernova (<em>Nature</em> 2023), core-collapse supernovae, and tidal disruption events—to probe their circumstellar environments and outflows."
+        "text": "I design and coordinate rapid-response, multi-epoch radio campaigns on explosive transients to probe their circumstellar environments and outflows. This includes the campaign that achieved the first radio detection of a Type Ia supernova (<em>Nature</em> 2023), as well as core-collapse supernovae and tidal disruption events."
       },
       {
         "title": "Active Galactic Nuclei & Outflows",
         "image": "images/agn-outflow.jpg",
         "image_alt": "Multiphase outflow in a nearby active galactic nucleus",
-        "text": "Combining low-frequency LOFAR-VLBI and e-MERLIN observations with multi-wavelength data, I study relativistic jets, spectral ageing, and nuclear feedback across the AGN population—from powerful quasars and jet knots to outflows in nearby low-luminosity active galaxies (LINERs)."
+        "text": "Combining low-frequency LOFAR-VLBI and e-MERLIN observations with multi-wavelength data, I study relativistic jets, spectral ageing, and nuclear feedback across the AGN population, from powerful quasars and jet knots to outflows in nearby low-luminosity active galaxies (LINERs)."
       },
       {
         "title": "Gamma-Ray & X-Ray Binaries",
@@ -83,14 +85,14 @@
   "software": {
     "skasim": {
       "name": "skasim",
-      "subtitle": "Simulate, Plan, and Teach: Synthetic Radio Interferometry",
+      "subtitle": "Simulate, Plan, and Teach Synthetic Radio Interferometry",
       "description": "An open-source simulation and planning ecosystem developed at the Spanish SKA Regional Centre for the Square Kilometre Array and current radio interferometers (such as MeerKAT, VLA, and e-MERLIN). Led in development by <a href=\"https://cbordiu.github.io/\" target=\"_blank\" rel=\"noopener\">Cristóbal Bordiú</a>, it connects physical sky models, realistic interferometric simulations, observation planning, and hands-on training in one reproducible workflow.",
       "cards": [
         {
           "title": "skasim",
           "url": "https://espsrc.github.io/skasim/",
           "image": "images/skasim-logo.png",
-          "image_alt": "skasim logo — Spanish SRC SKA Simulator",
+          "image_alt": "skasim logo, Spanish SRC SKA Simulator",
           "image_fit": "logo",
           "description": "Unified Python pipeline turning physical sky models into realistic visibilities and images across radio interferometers."
         },
@@ -108,7 +110,7 @@
           "image": "images/skasim-snr.jpg",
           "image_alt": "Simulated supernova remnant from skasim-gallery",
           "image_fit": "cover",
-          "description": "Curated showcase of reference science cases—from supernova remnants and deep fields to spectral-line cubes—ready to adapt and run."
+          "description": "Curated showcase of reference science cases, from supernova remnants and deep fields to spectral-line cubes, ready to adapt and run."
         }
       ]
     },
@@ -123,7 +125,7 @@
       },
       {
         "title": "Reproducible Workflows &amp; FAIR4RS",
-        "description": "I led the containerized HI-FRIENDS workflow for SKA Data Challenge 2—awarded the only SKAO Gold Reproducibility Award—and contributed to defining the RDA FAIR Principles for Research Software (FAIR4RS).",
+        "description": "I led the containerized HI-FRIENDS workflow for SKA Data Challenge 2 (awarded the only SKAO Gold Reproducibility Award) and contributed to defining the RDA FAIR Principles for Research Software (FAIR4RS).",
         "links": [
           { "label": "FAIR4RS Recommendation", "url": "https://doi.org/10.15497/RDA00068" },
           { "label": "Zenodo", "url": "https://zenodo.org/search?page=1&size=20&q=moldon" }
@@ -152,7 +154,7 @@
       {
         "title": "Star formation and accretion in nearby galaxies",
         "subtitle": "",
-        "citation": "<strong>Moldón</strong> et al., <em>Advancing Astrophysics with the SKA – II (AASKA-II)</em> (2026)",
+        "citation": "<strong>Moldón</strong> et al., <em>Advancing Astrophysics with the SKA II (AASKA-II)</em> (2026)",
         "link_label": "arXiv",
         "url": "https://arxiv.org/abs/2606.28191"
       },
@@ -203,10 +205,10 @@
     "also_note": "Also: coordinator of the CSIC course on reproducible scientific analysis, Open Science Droplets, pySnacks, and invited AI lectures (<em>AI in Sciences</em> 2024, SOMACHINE 2020–2021, and <a href=\"https://www.ideal.es/tatgranada/poder-absorber-datos-20221020143548-nt.html\" target=\"_blank\" rel=\"noopener\">#TAI Granada</a>)."
   },
   "contact": {
-    "students_note": "I supervise Master's and PhD theses in high-resolution radio astronomy, star-forming galaxies, and SKA simulation/data workflows. Feel free to get in touch.",
+    "students_note": "I supervise Master's and PhD theses in high-resolution radio astronomy, star-forming galaxies, and SKA simulation/data workflows. Feel free to <span class=\"js-email-link\">get in touch</span>.",
     "email_user": "jmoldon",
     "email_domain": "iaa.es",
     "phone": "+34 958 230 667",
-    "address": "Instituto de Astrofísica de Andalucía (IAA-CSIC) · Glorieta de la Astronomía s/n · 18008 Granada, Spain"
+    "address": "Instituto de Astrofísica de Andalucía (IAA-CSIC), Glorieta de la Astronomía s/n, 18008 Granada, Spain"
   }
 }

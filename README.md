@@ -36,6 +36,12 @@ Static personal webpage hosted at `https://home.iaa.csic.es/~jmoldon/`.
    - Value: your token
 3. Trigger it once manually under **Actions → Update SciX/ADS Publication Metrics → Run workflow** to verify. After that, it runs automatically on the 1st of every month.
 
+## Cookie-Free Analytics (GoatCounter)
+
+1. Sign up for a free personal account at [goatcounter.com/signup](https://www.goatcounter.com/signup) and choose a site code (e.g. `jmoldon` for `https://jmoldon.goatcounter.com`).
+2. Set `"goatcounter_code": "jmoldon"` (using your chosen code) in `data/content.json`.
+3. Run `bash scripts/deploy.sh` to rebuild `index.html` and upload it to `home.iaa.csic.es`.
+
 ## Restoring the Previous (2022) Version
 
 The original HTML5 UP Stellar version is preserved in git history at commit `02f9ec6`. To inspect or restore it:

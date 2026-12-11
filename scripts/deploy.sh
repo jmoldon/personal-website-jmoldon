@@ -21,6 +21,7 @@ rsync -avP \
   images/sparks.jpg \
   images/exoplanet.jpg \
   images/skasim-logo.png \
+  images/skasim-planner.webp \
   images/skasim-snr.jpg \
   images/bg-masthead.jpg \
   images/icons/radiotelescope_icon.ico \

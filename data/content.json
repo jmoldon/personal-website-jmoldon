@@ -5,9 +5,8 @@
     "canonical_url": "https://home.iaa.csic.es/~jmoldon/",
     "og_image": "https://home.iaa.csic.es/~jmoldon/images/arp299.jpg",
     "favicon": "images/icons/radiotelescope_icon.ico",
-    "ga_id": "G-DDMVD659Y1",
-    "metrics_remote_url": "https://raw.githubusercontent.com/jmoldon/personal-website-jmoldon/main/data/metrics.json",
-    "copyright_year": 2026
+    "goatcounter_code": "jmoldon",
+    "metrics_remote_url": "https://raw.githubusercontent.com/jmoldon/personal-website-jmoldon/main/data/metrics.json"
   },
   "profile": {
     "name": "Javier Moldón",
@@ -17,7 +16,29 @@
     "portrait_alt": "Javier Moldón",
     "bio_paragraphs": [
       "I am a radio astronomer and staff researcher at the <a href=\"https://www.iaa.csic.es/\" target=\"_blank\" rel=\"noopener\">Instituto de Astrofísica de Andalucía (IAA-CSIC)</a>, member of the <a href=\"https://www.iaa.csic.es/grupo-gears/\" target=\"_blank\" rel=\"noopener\">GEARS</a> research group (Galactic and Extragalactic Astronomy at the Highest Angular Resolution and Sensitivity), and Scientific Coordinator of the Spanish SKA Regional Centre (espSRC). I am also a Visiting Research Fellow at the University of Manchester.",
-      "My research combines high-angular-resolution radio observations of star-forming galaxies, cosmic transients, and compact binaries with developing open simulation and calibration tools, including skasim and the e-MERLIN pipeline, to prepare for the Square Kilometre Array."
+      "My research combines high-angular-resolution radio observations of star-forming galaxies, cosmic transients, and compact binaries with developing open simulation and calibration tools, including <a href=\"#software\">skasim</a> and the <a href=\"#software\">e-MERLIN pipeline</a>, to prepare for the Square Kilometre Array."
+    ],
+    "career_path": [
+      {
+        "period": "2023–present",
+        "role": "Research Scientist (<em>Investigador Científico</em>), IAA-CSIC, Granada (Scientific Coordinator of espSRC)"
+      },
+      {
+        "period": "2019–2023",
+        "role": "Postdoctoral Researcher &amp; Head of Scientific Operations of espSRC, IAA-CSIC"
+      },
+      {
+        "period": "2016–2019",
+        "role": "e-MERLIN Support Scientist, Jodrell Bank Centre for Astrophysics, University of Manchester (Visiting Research Fellow since 2019)"
+      },
+      {
+        "period": "2012–2015",
+        "role": "Postdoctoral Fellow, ASTRON, Netherlands Institute for Radio Astronomy"
+      },
+      {
+        "period": "2012",
+        "role": "PhD in Physics, Universitat de Barcelona: <a href=\"https://www.tdx.cat/bitstream/10803/96996/1/01.JMV_PHD_THESIS.pdf\" target=\"_blank\" rel=\"noopener\"><em>Structure and nature of gamma-ray binaries by means of VLBI observations</em></a> (Spanish Astronomical Society Best Thesis Award 2012)"
+      }
     ],
     "links": [
       {
@@ -52,7 +73,7 @@
       "title": "Star Formation in Extreme Galaxies",
       "image": "images/arp299.jpg",
       "image_alt": "Multi-frequency radio and infrared composite of the merging starburst galaxy Arp 299",
-      "caption": "Arp 299: synchrotron, free-free, and Paβ emission",
+      "caption": "Arp 299: synchrotron, free-free, and Paβ emission (Credit: G. Lucatelli)",
       "text": "Using sub-arcsecond, multi-frequency radio imaging and multi-scale morphological and spectral decomposition techniques, I separate compact cores, nuclear starbursts, and diffuse discs in Luminous Infrared Galaxies. Within the e-MERLIN legacy survey LIRGI, I initiated and lead project PARADIGM, with multi-scale methods and analysis developed with <a href=\"https://github.com/lucatelli\" target=\"_blank\" rel=\"noopener\">Geferson Lucatelli</a> (<a href=\"https://doi.org/10.1093/mnras/stag929\" target=\"_blank\" rel=\"noopener\">Lucatelli et al. 2024, 2026</a>). I also investigate how radio continuum emission traces star formation and cosmic-ray physics in low-mass, bursty galaxies."
     },
     "lines": [
@@ -99,7 +120,7 @@
         {
           "title": "skasim-planner",
           "url": "https://espsrc.github.io/skasim-planner/",
-          "image": "https://espsrc.github.io/skasim-planner/assets/screenshots/01-overview-light.webp",
+          "image": "images/skasim-planner.webp",
           "image_alt": "skasim-planner interactive observation planning overview",
           "image_fit": "cover",
           "description": "Interactive tool to plan real radio observations, configure simulations, and teach radio interferometry across multiple arrays."
@@ -139,7 +160,7 @@
     "image_credit": "Credit: SKA Observatory",
     "paragraphs": [
       "As <strong>Scientific Coordinator of the Spanish SKA Regional Centre (espSRC)</strong> at <a href=\"https://www.iaa.csic.es/\" target=\"_blank\" rel=\"noopener\">IAA-CSIC</a>, I work with astronomers and engineers on the centre's science programme, simulation services, user support, and community training. Beyond computing infrastructure, espSRC focuses on science-ready workflows and reproducible analysis.",
-      "Internationally, I served as <strong>Project Scientist of the SKA Regional Centre Network (SRCNet)</strong> until 2026, defining science cases and verification strategies for the first SKA data. I am also an <strong>Editor of the 2026 SKA Science Book (AASKA-II)</strong>, in which I led the chapter on star formation and accretion in nearby galaxies."
+      "Internationally, I served as <strong>Project Scientist of the SKA Regional Centre Network (SRCNet)</strong> in 2025–2026, defining science cases and verification strategies for the first SKA data, and have contributed to SRCNet operations and prototyping since 2020. I am also an <strong>Editor of the 2026 SKA Science Book (AASKA-II)</strong>, in which I led the chapter on star formation and accretion in nearby galaxies."
     ]
   },
   "publications": {
@@ -148,29 +169,42 @@
         "title": "The PARADIGM Project I & II:",
         "subtitle": "multiscale radio morphological and spectral decomposition of local U/LIRGs",
         "citation": "Lucatelli, Beswick, <strong>Moldón</strong> et al., <em>MNRAS</em> (2024, 2026)",
-        "link_label": "DOI",
-        "url": "https://doi.org/10.1093/mnras/stag929"
+        "links": [
+          { "label": "Paper I", "url": "https://doi.org/10.1093/mnras/stae744" },
+          { "label": "Paper II", "url": "https://doi.org/10.1093/mnras/stag929" }
+        ]
+      },
+      {
+        "title": "A multi-wavelength approach to AGN feedback in low-ionisation nuclear emission-line regions: The case of NGC 4438",
+        "subtitle": "",
+        "citation": "Puig-Subirà, <strong>Moldón</strong>, Márquez et al., <em>A&amp;A</em> 707, A319 (2026)",
+        "links": [
+          { "label": "DOI", "url": "https://doi.org/10.1051/0004-6361/202556289" }
+        ]
       },
       {
         "title": "Star formation and accretion in nearby galaxies",
         "subtitle": "",
         "citation": "<strong>Moldón</strong> et al., <em>Advancing Astrophysics with the SKA II (AASKA-II)</em> (2026)",
-        "link_label": "arXiv",
-        "url": "https://arxiv.org/abs/2606.28191"
+        "links": [
+          { "label": "arXiv", "url": "https://arxiv.org/abs/2606.28191" }
+        ]
       },
       {
         "title": "A radio-detected type Ia supernova with helium-rich circumstellar material",
         "subtitle": "",
         "citation": "Kool, Johansson, Sollerman, <strong>Moldón</strong> et al., <em>Nature</em> 617, 477 (2023)",
-        "link_label": "DOI",
-        "url": "https://doi.org/10.1038/s41586-023-05916-w"
+        "links": [
+          { "label": "DOI", "url": "https://doi.org/10.1038/s41586-023-05916-w" }
+        ]
       },
       {
         "title": "The LOFAR long baseline snapshot calibrator survey",
         "subtitle": "",
         "citation": "<strong>Moldón</strong>, Deller, Wucknitz et al., <em>A&amp;A</em> 574, A73 (2015)",
-        "link_label": "DOI",
-        "url": "https://doi.org/10.1051/0004-6361/201425042"
+        "links": [
+          { "label": "DOI", "url": "https://doi.org/10.1051/0004-6361/201425042" }
+        ]
       }
     ]
   },
@@ -222,8 +256,28 @@
       }
     ]
   },
+  "collaborations": {
+    "groups": [
+      {
+        "area": "SKA &amp; SRCNet",
+        "details": "SKA Science Working Groups (<em>Extragalactic Continuum</em>, <em>VLBI</em>, and <em>Transients</em>); SKA Regional Centre Network (<strong>SRCNet</strong>, Project Scientist 2025–2026 and Operations Working Group)."
+      },
+      {
+        "area": "LOFAR &amp; LOFAR 2.0",
+        "details": "<strong>LOFAR Surveys</strong> Key Science Project, <strong>LOFAR-VLBI</strong> working group (former LOFAR Users Committee), and four <strong>LOFAR 2.0</strong> Large Programmes."
+      },
+      {
+        "area": "e-MERLIN &amp; Multi-Wavelength Surveys",
+        "details": "Technical lead of the e-MERLIN legacy survey <strong>LIRGI</strong> (and lead of <strong>PARADIGM</strong>), member of the <strong>LeMMINGs</strong> legacy survey, and member of the <strong>CARMENES</strong> consortium."
+      }
+    ],
+    "students_title": "Prospective Students &amp; Postdocs",
+    "students_paragraphs": [
+      "I supervise Master's and PhD theses (including UGR Master's projects, CSIC JAE Intro fellowships, and FPI/FPU doctoral contracts) as well as postdoctoral researchers in high-resolution radio astronomy, star-forming galaxies, and SKA simulation and data workflows. Past and current supervisees at IAA-CSIC and the University of Manchester work on galaxy evolution, AGN outflows, and reproducible radio astronomy.",
+      "If you are interested in thesis topics, collaborative visits, or applying to upcoming fellowship calls, feel free to <span class=\"js-email-link\">get in touch</span> in English or Spanish."
+    ]
+  },
   "contact": {
-    "students_note": "I supervise Master's and PhD theses in high-resolution radio astronomy, star-forming galaxies, and SKA simulation/data workflows. Feel free to <span class=\"js-email-link\">get in touch</span>.",
     "email_user": "jmoldon",
     "email_domain": "iaa.es",
     "phone": "+34 958 230 667",

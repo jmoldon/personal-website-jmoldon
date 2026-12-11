@@ -15,14 +15,8 @@
   <link rel="icon" type="image/x-icon" href="images/icons/radiotelescope_icon.ico" />
   <link rel="stylesheet" href="assets/css/editorial.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Javier Moldón", "jobTitle": "Research Scientist (Investigador Científico)", "affiliation": {"@type": "Organization", "name": "Instituto de Astrofísica de Andalucía (IAA-CSIC)", "url": "https://www.iaa.csic.es/"}, "url": "https://home.iaa.csic.es/~jmoldon/", "sameAs": ["https://orcid.org/0000-0002-8079-7608", "https://github.com/jmoldon"]}</script>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDMVD659Y1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DDMVD659Y1');
-  </script>
+
+  <script data-goatcounter="https://jmoldon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <div class="editorial-shell">
@@ -31,7 +25,7 @@
     <aside class="sidebar">
       <div>
         <div class="sidebar-identity">
-          <img src="images/jmoldon.jpg" alt="Javier Moldón" class="sidebar-portrait" />
+          <img src="images/jmoldon.jpg" alt="Javier Moldón" width="465" height="640" class="sidebar-portrait" />
           <div>
             <h1 class="sidebar-name">Javier Moldón</h1>
             <p class="sidebar-role">
@@ -52,7 +46,8 @@
             <li><a href="#ska">SKA &amp; espSRC</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#training">Training &amp; AI/ML</a></li>
-            <li><a href="#students">Collaborations</a></li>
+            <li><a href="#collaborations">Collaborations</a></li>
+            <li><a href="#students">Students &amp; Postdocs</a></li>
           </ul>
         </nav>
       </div>
@@ -66,8 +61,8 @@
           <a href="https://www.iaa.csic.es/grupo-gears/" target="_blank" rel="noopener" class="sidebar-pill">GEARS Group &#8599;</a>
         </div>
         <div class="sidebar-contact">
-          <div id="contact-email">jmoldon [at] iaa.es</div>
-          <div>+34 958 230 667</div>
+          <span id="contact-email">jmoldon [at] iaa.es</span>
+          <span class="sidebar-phone">+34 958 230 667</span>
         </div>
       </div>
     </aside>
@@ -82,7 +77,14 @@
         </div>
         <div class="ed-body">
           <p>I am a radio astronomer and staff researcher at the <a href="https://www.iaa.csic.es/" target="_blank" rel="noopener">Instituto de Astrofísica de Andalucía (IAA-CSIC)</a>, member of the <a href="https://www.iaa.csic.es/grupo-gears/" target="_blank" rel="noopener">GEARS</a> research group (Galactic and Extragalactic Astronomy at the Highest Angular Resolution and Sensitivity), and Scientific Coordinator of the Spanish SKA Regional Centre (espSRC). I am also a Visiting Research Fellow at the University of Manchester.</p>
-          <p>My research combines high-angular-resolution radio observations of star-forming galaxies, cosmic transients, and compact binaries with developing open simulation and calibration tools, including skasim and the e-MERLIN pipeline, to prepare for the Square Kilometre Array.</p>
+          <p>My research combines high-angular-resolution radio observations of star-forming galaxies, cosmic transients, and compact binaries with developing open simulation and calibration tools, including <a href="#software">skasim</a> and the <a href="#software">e-MERLIN pipeline</a>, to prepare for the Square Kilometre Array.</p>
+        </div>
+        <div class="career-list" aria-label="Career path">
+            <div class="career-row"><span class="career-period">2023–present</span><span class="career-role">Research Scientist (<em>Investigador Científico</em>), IAA-CSIC, Granada (Scientific Coordinator of espSRC)</span></div>
+            <div class="career-row"><span class="career-period">2019–2023</span><span class="career-role">Postdoctoral Researcher &amp; Head of Scientific Operations of espSRC, IAA-CSIC</span></div>
+            <div class="career-row"><span class="career-period">2016–2019</span><span class="career-role">e-MERLIN Support Scientist, Jodrell Bank Centre for Astrophysics, University of Manchester (Visiting Research Fellow since 2019)</span></div>
+            <div class="career-row"><span class="career-period">2012–2015</span><span class="career-role">Postdoctoral Fellow, ASTRON, Netherlands Institute for Radio Astronomy</span></div>
+            <div class="career-row"><span class="career-period">2012</span><span class="career-role">PhD in Physics, Universitat de Barcelona: <a href="https://www.tdx.cat/bitstream/10803/96996/1/01.JMV_PHD_THESIS.pdf" target="_blank" rel="noopener"><em>Structure and nature of gamma-ray binaries by means of VLBI observations</em></a> (Spanish Astronomical Society Best Thesis Award 2012)</span></div>
         </div>
       </section>
 
@@ -94,8 +96,8 @@
 
         <article class="research-featured">
           <figure class="research-featured-media">
-            <img src="images/arp299.jpg" alt="Multi-frequency radio and infrared composite of the merging starburst galaxy Arp 299" class="research-featured-img" />
-            <figcaption>Arp 299: synchrotron, free-free, and Paβ emission</figcaption>
+            <img src="images/arp299.jpg" alt="Multi-frequency radio and infrared composite of the merging starburst galaxy Arp 299" width="840" height="486" class="research-featured-img" />
+            <figcaption>Arp 299: synchrotron, free-free, and Paβ emission (Credit: G. Lucatelli)</figcaption>
           </figure>
           <div class="research-featured-body">
             <h3>Star Formation in Extreme Galaxies</h3>
@@ -106,28 +108,28 @@
         <div class="research-grid">
           <article class="research-item">
           <div class="research-circle-frame">
-            <img src="images/sn-ia.jpg" alt="Type Ia supernova ejecta interacting with circumstellar gas to produce radio synchrotron shock fronts" class="research-circle" loading="lazy" />
+            <img src="images/sn-ia.jpg" alt="Type Ia supernova ejecta interacting with circumstellar gas to produce radio synchrotron shock fronts" width="440" height="440" class="research-circle" loading="lazy" />
           </div>
           <h3>Supernovae &amp; Transients</h3>
           <p>I design and coordinate rapid-response, multi-epoch radio campaigns on explosive transients to probe their circumstellar environments and outflows. This includes the campaign that achieved the first radio detection of a Type Ia supernova (<em>Nature</em> 2023), as well as core-collapse supernovae and tidal disruption events.</p>
         </article>
         <article class="research-item">
           <div class="research-circle-frame">
-            <img src="images/agn-outflow.jpg" alt="Multiphase outflow in a nearby active galactic nucleus" class="research-circle" loading="lazy" />
+            <img src="images/agn-outflow.jpg" alt="Multiphase outflow in a nearby active galactic nucleus" width="438" height="438" class="research-circle" loading="lazy" />
           </div>
           <h3>Active Galactic Nuclei &amp; Outflows</h3>
           <p>Combining low-frequency LOFAR-VLBI and e-MERLIN observations with multi-wavelength data, I study relativistic jets, spectral ageing, and nuclear feedback across the AGN population, from powerful quasars and jet knots to outflows in nearby low-luminosity active galaxies (LINERs).</p>
         </article>
         <article class="research-item">
           <div class="research-circle-frame">
-            <img src="images/sparks.jpg" alt="Gamma-ray and X-ray binary outflows" class="research-circle" loading="lazy" />
+            <img src="images/sparks.jpg" alt="Gamma-ray and X-ray binary outflows" width="484" height="464" class="research-circle" loading="lazy" />
           </div>
           <h3>Gamma-Ray &amp; X-Ray Binaries</h3>
           <p>Using milliarcsecond-resolution VLBI, I study the morphology and evolution of relativistic particle outflows in binary star systems emitting very-high-energy gamma rays, as well as transitional millisecond pulsars and superluminal ejecta from X-ray binaries.</p>
         </article>
         <article class="research-item">
           <div class="research-circle-frame">
-            <img src="images/exoplanet.jpg" alt="Magnetic star-planet interaction" class="research-circle" loading="lazy" />
+            <img src="images/exoplanet.jpg" alt="Magnetic star-planet interaction" width="484" height="464" class="research-circle" loading="lazy" />
           </div>
           <h3>Exoplanets &amp; Star–Planet Interaction</h3>
           <p>Together with IAA colleagues, I contribute radio interferometry observations to search for coherent, circularly polarized emission from magnetic interactions between M-dwarf stars and their orbiting planets, probing exoplanetary magnetic fields and space weather.</p>
@@ -149,7 +151,7 @@
           <div class="skasim-cards">
             <a href="https://espsrc.github.io/skasim/" target="_blank" rel="noopener" class="skasim-card">
             <div class="skasim-card-media">
-              <img src="images/skasim-logo.png" alt="skasim logo, Spanish SRC SKA Simulator" class="fit-logo" loading="lazy" />
+              <img src="images/skasim-logo.png" alt="skasim logo, Spanish SRC SKA Simulator" width="640" height="162" class="fit-logo" loading="lazy" />
             </div>
             <div class="skasim-card-body">
               <div class="skasim-card-title">skasim &#8599;</div>
@@ -158,7 +160,7 @@
           </a>
           <a href="https://espsrc.github.io/skasim-planner/" target="_blank" rel="noopener" class="skasim-card">
             <div class="skasim-card-media">
-              <img src="https://espsrc.github.io/skasim-planner/assets/screenshots/01-overview-light.webp" alt="skasim-planner interactive observation planning overview" class="fit-cover" loading="lazy" />
+              <img src="images/skasim-planner.webp" alt="skasim-planner interactive observation planning overview" width="1600" height="1000" class="fit-cover" loading="lazy" />
             </div>
             <div class="skasim-card-body">
               <div class="skasim-card-title">skasim-planner &#8599;</div>
@@ -167,7 +169,7 @@
           </a>
           <a href="https://espsrc.github.io/skasim-gallery/" target="_blank" rel="noopener" class="skasim-card">
             <div class="skasim-card-media">
-              <img src="images/skasim-snr.jpg" alt="Simulated supernova remnant from skasim-gallery" class="fit-cover" loading="lazy" />
+              <img src="images/skasim-snr.jpg" alt="Simulated supernova remnant from skasim-gallery" width="640" height="637" class="fit-cover" loading="lazy" />
             </div>
             <div class="skasim-card-body">
               <div class="skasim-card-title">skasim-gallery &#8599;</div>
@@ -203,12 +205,12 @@
 
         <div class="ska-grid">
           <figure class="ska-figure">
-            <img src="images/bg-masthead.jpg" alt="Square Kilometre Array dishes under the night sky" loading="lazy" />
+            <img src="images/bg-masthead.jpg" alt="Square Kilometre Array dishes under the night sky" width="900" height="505" loading="lazy" />
             <figcaption>Credit: SKA Observatory</figcaption>
           </figure>
           <div class="ska-text">
             <p>As <strong>Scientific Coordinator of the Spanish SKA Regional Centre (espSRC)</strong> at <a href="https://www.iaa.csic.es/" target="_blank" rel="noopener">IAA-CSIC</a>, I work with astronomers and engineers on the centre's science programme, simulation services, user support, and community training. Beyond computing infrastructure, espSRC focuses on science-ready workflows and reproducible analysis.</p>
-          <p>Internationally, I served as <strong>Project Scientist of the SKA Regional Centre Network (SRCNet)</strong> until 2026, defining science cases and verification strategies for the first SKA data. I am also an <strong>Editor of the 2026 SKA Science Book (AASKA-II)</strong>, in which I led the chapter on star formation and accretion in nearby galaxies.</p>
+          <p>Internationally, I served as <strong>Project Scientist of the SKA Regional Centre Network (SRCNet)</strong> in 2025–2026, defining science cases and verification strategies for the first SKA data, and have contributed to SRCNet operations and prototyping since 2020. I am also an <strong>Editor of the 2026 SKA Science Book (AASKA-II)</strong>, in which I led the chapter on star formation and accretion in nearby galaxies.</p>
           </div>
         </div>
       </section>
@@ -236,28 +238,35 @@
               <div class="pub-heading"><span class="pub-title">The PARADIGM Project I &amp; II:</span> multiscale radio morphological and spectral decomposition of local U/LIRGs</div>
               <div class="pub-citation">Lucatelli, Beswick, <strong>Moldón</strong> et al., <em>MNRAS</em> (2024, 2026)</div>
             </div>
-            <a href="https://doi.org/10.1093/mnras/stag929" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a>
+            <div class="pub-links"><a href="https://doi.org/10.1093/mnras/stae744" target="_blank" rel="noopener" class="pub-link">Paper I &#8599;</a> <a href="https://doi.org/10.1093/mnras/stag929" target="_blank" rel="noopener" class="pub-link">Paper II &#8599;</a></div>
+          </li>
+          <li>
+            <div class="pub-meta">
+              <div class="pub-heading"><span class="pub-title">A multi-wavelength approach to AGN feedback in low-ionisation nuclear emission-line regions: The case of NGC 4438</span></div>
+              <div class="pub-citation">Puig-Subirà, <strong>Moldón</strong>, Márquez et al., <em>A&amp;A</em> 707, A319 (2026)</div>
+            </div>
+            <div class="pub-links"><a href="https://doi.org/10.1051/0004-6361/202556289" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a></div>
           </li>
           <li>
             <div class="pub-meta">
               <div class="pub-heading"><span class="pub-title">Star formation and accretion in nearby galaxies</span></div>
               <div class="pub-citation"><strong>Moldón</strong> et al., <em>Advancing Astrophysics with the SKA II (AASKA-II)</em> (2026)</div>
             </div>
-            <a href="https://arxiv.org/abs/2606.28191" target="_blank" rel="noopener" class="pub-link">arXiv &#8599;</a>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2606.28191" target="_blank" rel="noopener" class="pub-link">arXiv &#8599;</a></div>
           </li>
           <li>
             <div class="pub-meta">
               <div class="pub-heading"><span class="pub-title">A radio-detected type Ia supernova with helium-rich circumstellar material</span></div>
               <div class="pub-citation">Kool, Johansson, Sollerman, <strong>Moldón</strong> et al., <em>Nature</em> 617, 477 (2023)</div>
             </div>
-            <a href="https://doi.org/10.1038/s41586-023-05916-w" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a>
+            <div class="pub-links"><a href="https://doi.org/10.1038/s41586-023-05916-w" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a></div>
           </li>
           <li>
             <div class="pub-meta">
               <div class="pub-heading"><span class="pub-title">The LOFAR long baseline snapshot calibrator survey</span></div>
               <div class="pub-citation"><strong>Moldón</strong>, Deller, Wucknitz et al., <em>A&amp;A</em> 574, A73 (2015)</div>
             </div>
-            <a href="https://doi.org/10.1051/0004-6361/201425042" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a>
+            <div class="pub-links"><a href="https://doi.org/10.1051/0004-6361/201425042" target="_blank" rel="noopener" class="pub-link">DOI &#8599;</a></div>
           </li>
         </ul>
       </section>
@@ -318,13 +327,37 @@
         </div>
       </section>
 
-      <!-- Students & Collaborations -->
+      <!-- Collaborations -->
+      <section id="collaborations" class="ed-section">
+        <div class="ed-header">
+          <h2 class="ed-title">Collaborations</h2>
+        </div>
+
+        <div class="collab-grid">
+          <div class="collab-card">
+          <h3>SKA &amp; SRCNet</h3>
+          <p>SKA Science Working Groups (<em>Extragalactic Continuum</em>, <em>VLBI</em>, and <em>Transients</em>); SKA Regional Centre Network (<strong>SRCNet</strong>, Project Scientist 2025–2026 and Operations Working Group).</p>
+        </div>
+        <div class="collab-card">
+          <h3>LOFAR &amp; LOFAR 2.0</h3>
+          <p><strong>LOFAR Surveys</strong> Key Science Project, <strong>LOFAR-VLBI</strong> working group (former LOFAR Users Committee), and four <strong>LOFAR 2.0</strong> Large Programmes.</p>
+        </div>
+        <div class="collab-card">
+          <h3>e-MERLIN &amp; Multi-Wavelength Surveys</h3>
+          <p>Technical lead of the e-MERLIN legacy survey <strong>LIRGI</strong> (and lead of <strong>PARADIGM</strong>), member of the <strong>LeMMINGs</strong> legacy survey, and member of the <strong>CARMENES</strong> consortium.</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- Students & Postdocs -->
       <section id="students" class="ed-section">
         <div class="ed-header">
-          <h2 class="ed-title">Students &amp; Collaborations</h2>
+          <h2 class="ed-title">Students &amp; Postdocs</h2>
         </div>
+
         <div class="students-section-body">
-          <p>I supervise Master's and PhD theses in high-resolution radio astronomy, star-forming galaxies, and SKA simulation/data workflows. Feel free to <span class="js-email-link">get in touch</span>.</p>
+          <p>I supervise Master's and PhD theses (including UGR Master's projects, CSIC JAE Intro fellowships, and FPI/FPU doctoral contracts) as well as postdoctoral researchers in high-resolution radio astronomy, star-forming galaxies, and SKA simulation and data workflows. Past and current supervisees at IAA-CSIC and the University of Manchester work on galaxy evolution, AGN outflows, and reproducible radio astronomy.</p>
+          <p>If you are interested in thesis topics, collaborative visits, or applying to upcoming fellowship calls, feel free to <span class="js-email-link">get in touch</span> in English or Spanish.</p>
         </div>
       </section>
 
@@ -382,6 +415,7 @@
       var sections = navLinks
         .map(function (a) { return document.querySelector(a.getAttribute("href")); })
         .filter(Boolean);
+      var clickLockUntil = 0;
 
       function setActive(id) {
         navLinks.forEach(function (a) {
@@ -389,14 +423,25 @@
         });
       }
 
+      function isNearBottom() {
+        return (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+      }
+
       navLinks.forEach(function (a) {
         a.addEventListener("click", function () {
+          clickLockUntil = Date.now() + 700;
           setActive(a.getAttribute("href"));
         });
       });
 
       if ("IntersectionObserver" in window && sections.length) {
+        var lastId = "#" + sections[sections.length - 1].id;
         var observer = new IntersectionObserver(function (entries) {
+          if (Date.now() < clickLockUntil) return;
+          if (isNearBottom()) {
+            setActive(lastId);
+            return;
+          }
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               setActive("#" + entry.target.id);
@@ -406,8 +451,9 @@
         sections.forEach(function (sec) { observer.observe(sec); });
 
         window.addEventListener("scroll", function () {
-          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
-            setActive("#" + sections[sections.length - 1].id);
+          if (Date.now() < clickLockUntil) return;
+          if (isNearBottom()) {
+            setActive(lastId);
           }
         }, { passive: true });
       }

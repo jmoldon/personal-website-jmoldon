@@ -343,7 +343,14 @@ def render_page(content: dict, metrics: dict) -> str:
         if canonical_url
         else profile["portrait"]
     )
-    same_as = [l["url"] for l in profile["links"] if "orcid.org" in l["url"] or "github.com" in l["url"]]
+    same_as = [
+        l["url"]
+        for l in profile["links"]
+        if any(
+            host in l["url"]
+            for host in ("orcid.org", "github.com", "scholar.google.com", "scopus.com", "webofscience.com")
+        )
+    ]
     json_ld = json.dumps(
         {
             "@context": "https://schema.org",

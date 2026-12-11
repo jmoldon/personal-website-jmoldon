@@ -42,7 +42,7 @@
     ],
     "links": [
       {
-        "label": "SciX / ADS (Refereed)",
+        "label": "SciX / ADS",
         "url": "https://scixplorer.org/public-libraries/DWqT9r27T6eAmXKeKJGEIw",
         "primary": true
       },
@@ -64,6 +64,21 @@
       {
         "label": "GEARS Group",
         "url": "https://www.iaa.csic.es/grupo-gears/",
+        "primary": false
+      },
+      {
+        "label": "Scholar",
+        "url": "https://scholar.google.com/citations?user=eKd33OAAAAAJ",
+        "primary": false
+      },
+      {
+        "label": "WoS",
+        "url": "https://www.webofscience.com/wos/author/record/GPP-0784-2022",
+        "primary": false
+      },
+      {
+        "label": "Scopus",
+        "url": "https://www.scopus.com/authid/detail.uri?authorId=23989150900",
         "primary": false
       }
     ]

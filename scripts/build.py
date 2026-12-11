@@ -291,6 +291,7 @@ def render_page(content: dict, metrics: dict) -> str:
             <li><a href="#ska">SKA &amp; espSRC</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#training">Training &amp; AI/ML</a></li>
+            <li><a href="#students">Collaborations</a></li>
           </ul>
         </nav>
       </div>
@@ -415,9 +416,15 @@ def render_page(content: dict, metrics: dict) -> str:
         <div class="training-other">
           {training_other_html}
         </div>
+      </section>
 
-        <div class="students-box">
-          <strong>Students &amp; collaborations:</strong> {contact["students_note"]}
+      <!-- Students & Collaborations -->
+      <section id="students" class="ed-section">
+        <div class="ed-header">
+          <h2 class="ed-title">Students &amp; Collaborations</h2>
+        </div>
+        <div class="students-section-body">
+          <p>{contact["students_note"]}</p>
         </div>
       </section>
 
